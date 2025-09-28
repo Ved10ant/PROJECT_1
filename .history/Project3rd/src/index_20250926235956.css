@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+body {
+  font-family: "Michroma", sans-serif;
+}
+
+.navbar {
+  font-family: "Poiret One", sans-serif;
+  font-weight: 800;
+}
+.moveAni {
+  animation: moveanimation 20s linear infinite;
+}
+
+@keyframes moveanimation {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.moveAnirev {
+  animation: moveanimationrev 20s linear infinite;
+}
+
+@keyframes moveanimationrev {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}

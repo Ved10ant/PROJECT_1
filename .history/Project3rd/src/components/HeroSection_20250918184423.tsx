@@ -1,0 +1,155 @@
+import { BrowserRouter, Link, Routes, Route } from "react-router-dom";
+import heroImage from "../../src/assets/Images/heroPageImage.png";
+import heroVideo from "../../src/assets/Video/backgorundVideoproj3rd.mp4";
+import image1 from "../../src/assets/Images/image1.jpg";
+import image2 from "../../src/assets/Images/image2.jpg";
+import image3 from "../../src/assets/Images/image3.jpg";
+import ShopSectionSS from "./ShopSection/ShopSectionSS";
+import MenSectionSS from "./ShopSection/MenSectionSS";
+import WomenSectionSS from "./ShopSection/WomenSectionSS";
+import { useRef, useEffect } from "react";
+import gsap from "gsap";
+
+const HeroSection = () => {
+  // GSAP refs for animation
+  const heroImgRef = useRef<HTMLImageElement>(null);
+  const btnGroupRef = useRef<HTMLDivElement>(null);
+  const avatarRef = useRef<HTMLDivElement>(null);
+  const descRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const tl = gsap.timeline();
+
+    tl.fromTo(heroImgRef.current, {
+      opacity:0,
+      y:-10,
+    } , {opacity:1,y60 ,ease:'power3.in' });
+
+  }, []);
+
+  return (
+    <div className="min-h-screen rounded-3xl overflow-hidden bg-gradient-to-b from-blue-200 via-gray-200 to-white px-8 py-6 flex flex-col">
+      {/* Navbar */}
+      <BrowserRouter>
+        <nav className="navbar flex justify-between items-center mb-12">
+          <div className="flex space-x-8 text-lg">
+            <Link to="/shop" className="cursor-pointer">
+              SHOP
+            </Link>
+            <Link to="/men" className="cursor-pointer">
+              MEN
+            </Link>
+            <Link to="/women" className="cursor-pointer">
+              WOMEN
+            </Link>
+            <Link to="/trending" className="cursor-pointer">
+              TRENDING
+            </Link>
+          </div>
+          <div className="flex-1 text-center">
+            <Link
+              to="/"
+              className="webname font-extrabold text-2xl tracking-widest"
+            >
+              ATHLO
+            </Link>
+          </div>
+          <div className="flex items-center space-x-8">
+            <Link to="/accessories" className="cursor-pointer">
+              ACCESSORIES
+            </Link>
+            <button className="bg-black text-white cursor-pointer rounded-xl px-6 py-2 text-base font-semibold mr-2">
+              SIGN IN / UP
+            </button>
+            <span className="w-8 h-8 bg-black rounded-full flex items-center justify-center">
+              <svg
+                className="w-4 h-4 text-white"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 17c1.65 0 3-1.35 3-3v-2c0-1.65-1.35-3-3-3s-3 1.35-3 3v2c0 1.65 1.35 3 3 3zm6.7-4a6.7 6.7 0 10-13.4 0c0 3.28 2.55 6.13 6.7 7.77 4.15-1.64 6.7-4.49 6.7-7.77z" />
+              </svg>
+            </span>
+          </div>
+        </nav>
+        <Routes>
+          <Route path="/shop" element={<ShopSectionSS />} />
+          <Route path="/men" element={<MenSectionSS />} />
+          <Route path="/women" element={<WomenSectionSS />} />
+          <Route path="/trending" element={<ShopSectionSS />} />
+        </Routes>
+      </BrowserRouter>
+
+      {/* Main Header */}
+      <div className="flex flex-col items-center">
+        <h1 className="text-center font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight mb-8">
+          GEAR UP EVERY SEASON
+          <br />
+          EVERY WORKOUT!!
+        </h1>
+        {/* Button Section */}
+        <div className="flex space-x-20 mb-12" ref={btnGroupRef}>
+          <button
+            className="btn1 bg-black text-white transition-transform hover:scale-104 duration-300 cursor-pointer rounded-l-full px-20 py-5 text-xl font-semibold shadow"
+          >
+            SHOP NOW
+          </button>
+          <button className="bg-white text-black transition-transform hover:scale-104 duration-300 border-none cursor-pointer rounded-r-full px-20 py-5 text-xl font-semibold shadow border">
+            EXPLORE ALL
+          </button>
+        </div>
+      </div>
+
+      {/* Bottom section */}
+      <div className="flex justify-between items-center relative w-full">
+        <div className="flex-col">
+          {/* Avatars */}
+          <div className="flex pb-3" ref={avatarRef}>
+            <img
+              src={image1}
+              alt="User1"
+              className="w-9 h-9 rounded-full border-2 border-white -ml-2"
+            />
+            <img
+              src={image2}
+              alt="User2"
+              className="w-9 h-9 rounded-full border-2 border-white -ml-3"
+            />
+            <img
+              src={image3}
+              alt="User2"
+              className="w-9 h-9 rounded-full border-2 border-white -ml-3"
+            />
+          </div>
+          {/* Description */}
+          <div
+            className="text-gray-600 w-96 text-lg text-left mx-4"
+            ref={descRef}
+          >
+            Stay cozy without compromising your range of motion. Our women's
+            winter range is perfect for those chilly outdoor workouts.
+          </div>
+        </div>
+        {/* Hero Image */}
+        <div className="absolute left-1/2 -mt-49 transform -translate-x-1/2">
+          <img
+            ref={heroImgRef}
+            src={heroImage}
+            alt="Product Model"
+            className="w-80 md:w-135 rounded-2xl object-cover"
+          />
+        </div>
+        {/* Video */}
+        <div
+          className="rounded-xl overflow-hidden w-60 h-40 flex mr-16 items-center justify-center"
+          ref={videoRef}
+        >
+          <video src={heroVideo} loop autoPlay muted></video>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default HeroSection;

@@ -1,0 +1,16 @@
+// import bottomsecimg1 from "../../assets/Images/bottomsec.png";
+// import bottomsecimg2 from "../../assets/Images/bottomsecimg2.png";
+import productImg from "../../assets/Images/bottomsecimg3.png";
+
+const BottomSec = () => {
+  return (
+    <div className="  px-8 py-8 m-4 bg-gray-200 rounded-3xl flex flex-col">
+      <div className="moveAni flex overflow-x-auto  items-center text-[30px] whitespace-nowrap">
+        <h1>GET READY FOR YOUR NEXT WORKOUT</h1>
+        <h1>GET READY FOR YOUR NEXT WORKOUT</h1>
+      </div>
+    </div>
+  );
+};
+
+export default BottomSec;

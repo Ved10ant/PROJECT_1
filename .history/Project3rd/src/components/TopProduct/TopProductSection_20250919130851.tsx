@@ -1,0 +1,84 @@
+import leftImage from "../../assets/Images/populerWears1.jpg";
+import rightImage from "../../assets/Images/popularWears2.jpg";
+import SplitText from "gsap/SplitText";
+import gsap from "gsap";
+
+gsap.registerPlugin(SplitText);
+
+const TopProductSection = () => {
+  return (
+    <section className="min-h-screen px-8 py-8 m-4 bg-gray-200 rounded-3xl flex flex-col">
+      {/* Header Area */}
+      <div className="flex justify-between items-center mb-8 w-full">
+        <div>
+          <h2 className="heading font-extrabold text-[2.75rem]  tracking-tight leading-none">
+            TOP WORKOUT GEAR FOR <br /> PEAK PERFORMANCE!
+          </h2>
+        </div>
+        <div>
+          <span className="text-gray-600 text-sm max-w-xs block text-right pr-2 pt-2">
+            Discover the best of our collection, designed to power your workouts
+            all year round
+          </span>
+        </div>
+      </div>
+
+      {/* Cards Container */}
+      <div className="flex  md:flex-row gap-8 w-full justify-center">
+        {/* Left Card */}
+        <div className=" rounded-2xl bg-black flex items-end w-140 min-h-[540px] relative shadow-lg overflow-hidden">
+          <img
+            src={leftImage}
+            alt="Workout Gear Model"
+            className="absolute left-0 bottom-0 w-full h-full object-cover z-0 opacity-95"
+          />
+          <div className="relative z-10 p-8 flex flex-col h-full justify-between">
+            <div className="mr-35">
+              <span className="absolute top-5 right-6 text-xs text-black tracking-wider">
+                01/WINTER <br /> 2025
+              </span>
+              <h3 className="font-extrabold text-white text-3xl py-3 mt-2  leading-tight tracking-tight drop-shadow-lg">
+                TOP WORKOUT <br />
+                GEAR FOR <br />
+                PE
+                <span className="text-gray-300">AK</span> <br />
+                <span className="text-gray-300">PERFORMANICE!!</span>
+              </h3>
+            </div>
+            <button className="mt-10 py-2 px-4 border border-white/30 rounded-full bg-white/10 text-white text-xs tracking-wide font-semibold backdrop-blur-sm hover:bg-white/20 transition-all w-fit">
+              &#11044; TOP SELLING GEAR
+            </button>
+          </div>
+        </div>
+
+        {/* Right Card */}
+        <div className="flex-1 rounded-2xl bg-black flex items-end min-h-[540px] relative shadow-lg overflow-hidden">
+          <img
+            src={rightImage}
+            alt="Workout Gear Model"
+            className="absolute left-0 bottom-0 w-200 h-full object-cover  opacity-95"
+          />
+          <div className="relative z-10 p-8 flex flex-col h-full justify-between">
+            <div>
+                          <span className="absolute top-5 right-6 text-xs text-gray-400 tracking-wider">02/SUMMER <br /> 2025</span>
+
+              <h3 className="font-extrabold text-white  text-3xl mb-2 leading-tight tracking-tight drop-shadow-lg">
+                <span className="text-black"> LATEST</span>
+                <span className="text-gray-400"> STYLE AND</span>
+                <br />
+                <span className="text-gray-500">INNOVATIONS</span> <br />
+                IN WORKOUT <br />
+                GEAR.
+              </h3>
+            </div>
+            <button className="mt-10 py-2 px-4 border border-white/30 rounded-full bg-white/10 text-white text-xs tracking-wide font-semibold backdrop-blur-sm hover:bg-white/20 transition-all w-fit">
+              &#11044; NEW ARRIVAL
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default TopProductSection;

@@ -1,0 +1,21 @@
+// import bottomsecimg1 from "../../assets/Images/bottomsec.png";
+// import bottomsecimg2 from "../../assets/Images/bottomsecimg2.png";
+import productImg from "../../assets/Images/bottomsecimg3.png";
+
+const BottomSec = () => {
+  return (
+    <section className="min-h-screen flex items-center justify-center px-4  rounded-3xl relative overflow-hidden">
+      {/* Centered Card */}
+      <div className="relative z-10 mx-auto rounded-[32px] w-[550px]   overflow-hidden shadow-xl bg-gradient-to-b from-[#25252a] to-[#494952] flex flex-col items-center justify-center pt-12 pb-8 px-8">
+        <img
+          src={productImg}
+          alt="Product"
+          className="w-[100px] rounded-2xl   mb-6"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+    </section>
+  );
+};
+
+export default BottomSec;

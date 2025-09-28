@@ -1,0 +1,104 @@
+import React from "react";
+import image1 from ../../assets/Images/image
+
+// Dummy data for the products
+const products = [
+  {
+    id: 1,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://i.pinimg.com/1200x/50/7e/96/507e960d8fa33dda2f9b69166cc288a9.jpg", // Replace with actual image URL
+    tag: "Winter",
+  },
+  {
+    id: 2,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://via.placeholder.com/300x400",
+    tag: "Winter",
+  },
+  {
+    id: 3,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://via.placeholder.com/300x400",
+    tag: "Winter",
+  },
+  {
+    id: 4,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://via.placeholder.com/300x400",
+    tag: "Winter",
+  },
+  {
+    id: 5,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://via.placeholder.com/300x400",
+    tag: "Winter",
+  },
+  {
+    id: 6,
+    title: "ASRV x Equinox Lycra",
+    price: "USD 116.00",
+    image: "https://via.placeholder.com/300x400",
+    tag: "Winter",
+  },
+];
+
+const PopularSection: React.FC = () => {
+  return (
+    <div className="bg-[#EAF0F3] px-6 md:px-12 lg:px-20 py-12 rounded-3xl">
+      {/* Header */}
+      <div className="flex justify-between items-center mb-10">
+        <span className="text-gray-500 text-sm tracking-wide uppercase">
+          NEW ARRIVAL
+        </span>
+        <h2 className="text-center text-3xl md:text-4xl font-bold text-black">
+          FRESH FITS FOR YOUR
+          <br />
+          <span className="font-extrabold tracking-tight">NEXT WORKOUT!</span>
+        </h2>
+        <span className="text-gray-500 text-sm tracking-wide uppercase">
+          ALL BRANDS
+        </span>
+      </div>
+
+      {/* Product Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+        {products.map((product) => (
+          <div
+            key={product.id}
+            className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-lg transition-all duration-300 relative"
+          >
+            {/* Tag */}
+            <div className="absolute top-3 right-3 bg-black text-white text-xs px-3 py-1 rounded-full">
+              {product.tag}
+            </div>
+
+            {/* Product Image */}
+            <img
+              src={product.image}
+              alt={product.title}
+              className="w-full h-72 object-cover"
+            />
+
+            {/* Product Info */}
+            <div className="flex justify-between items-center p-4">
+              <div>
+                <p className="text-sm text-gray-600">{product.title}</p>
+                <p className="text-gray-800 font-semibold">{product.price}</p>
+              </div>
+              <button className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center hover:bg-gray-200">
+                <span className="text-lg text-gray-700">→</span>
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default PopularSection;
