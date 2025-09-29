@@ -1,12 +1,9 @@
-import { BrowserRouter, Link, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Link } from "react-router-dom";
 import heroImage from "../../src/assets/Images/heroPageImage.png";
 import heroVideo from "../../src/assets/Video/backgorundVideoproj3rd.mp4";
 import image1 from "../../src/assets/Images/image1.jpg";
 import image2 from "../../src/assets/Images/image2.jpg";
 import image3 from "../../src/assets/Images/image3.jpg";
-import MenSectionSS from "./ShopSection/MenSectionSS";
-import WomenSectionSS from "./ShopSection/WomenSectionSS";
-import ShopSectionSS from "./ShopSection/ShopSectionSS";
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -156,16 +153,16 @@ const HeroSection = () => {
       <BrowserRouter>
         <nav className="navbar flex justify-between items-center mb-12">
           <div className="flex space-x-8 text-lg" ref={navRefrightprt}>
-            <Link to="/shop" className="cursor-pointer">
+            <Link to="/shopsec" className="cursor-pointer">
               SHOP
             </Link>
-            <Link to="/men" className="cursor-pointer">
+            <Link to="/mensec" className="cursor-pointer">
               MEN
             </Link>
-            <Link to="/women" className="cursor-pointer">
+            <Link to="/womensec" className="cursor-pointer">
               WOMEN
             </Link>
-            <Link to="/trending" className="cursor-pointer">
+            <Link to="/trendingsec" className="cursor-pointer">
               TRENDING
             </Link>
           </div>
@@ -192,30 +189,28 @@ const HeroSection = () => {
             </span>
           </div>
         </nav>
-        <Routes>
-          <Route path="/shop" element={<ShopSectionSS />} />
-          <Route path="/men" element={<MenSectionSS />} />
-          <Route path="/women" element={<WomenSectionSS />} />
-          <Route path="/trending" element={<ShopSectionSS />} />
-        </Routes>
       </BrowserRouter>
 
       {/* Main Header */}
       <div ref={middlesecref} className="flex flex-col items-center">
         <h1
           ref={headingRef}
-          className="text-center font-extrabold text-4xl md:text-5xl lg:text-6xl leading-tight mb-8"
+          className="text-center font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-snug mb-8"
         >
           GEAR UP EVERY SEASON
           <br />
           EVERY WORKOUT
         </h1>
+
         {/* Button Section */}
-        <div className="flex space-x-20 mb-12" ref={btnGroupRef}>
-          <button className="btn1 bg-black text-white transition-transform hover:scale-104 duration-300 cursor-pointer rounded-l-full px-20 py-5 text-xl font-semibold shadow">
+        <div
+          className="flex flex-col sm:flex-row sm:space-x-6 mb-12 space-y-4 sm:space-y-0"
+          ref={btnGroupRef}
+        >
+          <button className="btn1 bg-black text-white transition-transform hover:scale-105 duration-300 cursor-pointer rounded-l-full px-12 sm:px-20 py-3 sm:py-5 text-lg sm:text-xl font-semibold shadow">
             SHOP NOW
           </button>
-          <button className="btn2 bg-white text-black transition-transform hover:scale-104 duration-300 border-none cursor-pointer rounded-r-full px-20 py-5 text-xl font-semibold shadow border">
+          <button className="btn2 bg-white text-black transition-transform hover:scale-105 duration-300 border-none cursor-pointer rounded-r-full px-12 sm:px-20 py-3 sm:py-5 text-lg sm:text-xl font-semibold shadow border">
             EXPLORE ALL
           </button>
         </div>
@@ -226,46 +221,54 @@ const HeroSection = () => {
         ref={bottomsecref}
         className="flex mt-10 justify-between items-center relative w-full"
       >
-        <div className="flex-col" ref={avatarRef}>
-          {/* Avatars */}
+        <div
+          className="flex flex-col sm:flex-row mt-10 justify-between items-start sm:items-center relative w-full"
+          ref={avatarRef}
+        >
           <div className="flex pb-4">
             <img
               src={image1}
               alt="User1"
-              className="w-9 h-9 rounded-full border-2 border-white -ml-2"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white -ml-2"
             />
             <img
               src={image2}
               alt="User2"
-              className="w-9 h-9 rounded-full border-2 border-white -ml-3"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white -ml-3"
             />
             <img
               src={image3}
-              alt="User2"
-              className="w-9 h-9 rounded-full border-2 border-white -ml-3"
+              alt="User3"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-full border-2 border-white -ml-3"
             />
           </div>
-          {/* Description */}
-          <div className="text-gray-600 w-96 text-lg text-left mx-4">
+          <div className="text-gray-600 w-full sm:w-96 text-base sm:text-lg text-left mt-4 sm:mt-0 mx-0 sm:mx-4">
             Stay cozy without compromising your range of motion. Our women's
             winter range is perfect for those chilly outdoor workouts.
           </div>
         </div>
+
         {/* Hero Image */}
-        <div className="absolute left-1/2 -mt-65 transform -translate-x-1/2">
+        <div className="absolute left-1/2 transform -translate-x-1/2 -mt-48 sm:-mt-65">
           <img
             ref={heroImgRef}
             src={heroImage}
             alt="Product Model"
-            className="w-80 md:w-135 rounded-2xl object-cover"
+            className="w-64 sm:w-80 md:w-96 lg:w-[540px] rounded-2xl object-cover"
           />
         </div>
-        {/* Video */}
+
         <div
-          className="rounded-xl overflow-hidden w-60 h-40 flex mr-16 items-center justify-center"
+          className="rounded-xl overflow-hidden w-48 h-32 sm:w-60 sm:h-40 flex items-center justify-center mr-0 sm:mr-16 mt-6 sm:mt-0"
           ref={videoRef}
         >
-          <video src={heroVideo} loop autoPlay muted></video>
+          <video
+            src={heroVideo}
+            loop
+            autoPlay
+            muted
+            className="w-full h-full object-cover"
+          ></video>
         </div>
       </div>
     </div>
